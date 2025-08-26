@@ -1,0 +1,46 @@
+<div class="books-container">
+  <h2>Books</h2>
+
+  
+  <div class="search-bar">
+    <input [(ngModel)]="searchName" placeholder="Search book by name" />
+    <button (click)="searchBook()">Search</button>
+    <button (click)="clearSearch()" *ngIf="searchResult">Clear</button>
+  </div>
+
+  
+  <div class="search-result" *ngIf="searchResult">
+    <h3>Result:</h3>
+    <div class="book-card">
+      <h3>{{ searchResult.title }}</h3>
+      <p class="author">by {{ searchResult.author }}</p>
+      <p class="category"><strong>Category:</strong> {{ searchResult.category }}</p>
+      <p class="price">${{ searchResult.price }}</p>
+      <button (click)="seeBookDetails(searchResult)">See Book</button>
+    </div>
+  </div>
+
+ 
+  <div class="books-grid" *ngIf="!searchResult">
+    <div class="book-card" *ngFor="let book of books">
+      <h3>{{ book.title }}</h3>
+      <p class="author">by {{ book.author }}</p>
+      <p class="category"><strong>Category:</strong> {{ book.category }}</p>
+      <p class="price">${{ book.price }}</p>
+      <button (click)="seeBookDetails(book)">See Book</button>
+    </div>
+  </div>
+
+  
+  <div class="book-details" *ngIf="selectedBook">
+    <div class="modal">
+      <h2>{{ selectedBook.title }}</h2>
+      <p><strong>Author:</strong> {{ selectedBook.author }}</p>
+      <p><strong>Price:</strong> ${{ selectedBook.price }}</p>
+      <p><strong>Category:</strong> {{ selectedBook.category }}</p>
+      <p><strong>Description:</strong></p>
+      <p>{{ selectedBook.description }}</p>
+      <button (click)="closeDetails()">Close</button>
+    </div>
+  </div>
+</div>

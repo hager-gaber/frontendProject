@@ -1,0 +1,12 @@
+<div class="book-details" *ngIf="book; else loading">
+  <h2>{{ book.title }}</h2>
+  <p><strong>Author:</strong> {{ book.author }}</p>
+  <p><strong>Category:</strong> {{ book.category }}</p>
+  <p><strong>Price:</strong> ${{ book.price }}</p>
+  <p><strong>Description:</strong> {{ book.description || 'No description available.' }}</p>
+  <button routerLink="/books"> Back to Books</button>
+</div>
+
+<ng-template #loading>
+  <p>Loading book details...</p>
+</ng-template>

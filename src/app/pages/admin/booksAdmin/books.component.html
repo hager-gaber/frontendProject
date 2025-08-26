@@ -1,0 +1,77 @@
+<h2>📚 Books Management</h2>
+
+
+<button (click)="showAddForm = !showAddForm">
+  {{ showAddForm ? 'Cancel' : '+ Add Book' }}
+</button>
+
+
+<div *ngIf="showAddForm" class="form-container">
+  <h3>Add New Book</h3>
+  <input [(ngModel)]="newBook.title" placeholder="Title" />
+  <input [(ngModel)]="newBook.author" placeholder="Author" />
+  <input [(ngModel)]="newBook.description" placeholder="Description" />
+  <input [(ngModel)]="newBook.category" placeholder="Category" />
+  <input [(ngModel)]="newBook.price" placeholder="price" />
+  <input [(ngModel)]="newBook.publishedYear" placeholder="publishedYear" />
+  <button (click)="addBook()">Save</button>
+</div>
+
+<hr />
+
+
+<table border="1" width="100%" *ngIf="books.length > 0">
+  <tr>
+    <th>Title</th>
+    <th>Author</th>
+    <th>Description</th>
+    <th>Category</th>
+    <th>price</th>
+    <th>publishedYear</th>
+    <th>Actions</th>
+  </tr>
+  <tr *ngFor="let book of books">
+    <td *ngIf="selectedBook?._id !== book._id">{{ book.title }}</td>
+    <td *ngIf="selectedBook?._id === book._id">
+      <input [(ngModel)]="selectedBook.title" />
+    </td>
+
+    <td *ngIf="selectedBook?._id !== book._id">{{ book.author }}</td>
+    <td *ngIf="selectedBook?._id === book._id">
+      <input [(ngModel)]="selectedBook.author" />
+    </td>
+
+    <td *ngIf="selectedBook?._id !== book._id">{{ book.description }}</td>
+    <td *ngIf="selectedBook?._id === book._id">
+      <input [(ngModel)]="selectedBook.description" />
+    </td>
+
+    <td *ngIf="selectedBook?._id !== book._id">{{ book.category }}</td>
+    <td *ngIf="selectedBook?._id === book._id">
+      <input [(ngModel)]="selectedBook.category" />
+    </td>
+
+    <td *ngIf="selectedBook?._id !== book._id">{{ book.price }}</td>
+    <td *ngIf="selectedBook?._id === book._id">
+      <input [(ngModel)]="selectedBook.price" />
+    </td>
+
+    <td *ngIf="selectedBook?._id !== book._id">{{ book.publishedYear }}</td>
+    <td *ngIf="selectedBook?._id === book._id">
+      <input [(ngModel)]="selectedBook.publishedYear" />
+    </td>
+
+    <td>
+      
+      <button *ngIf="selectedBook?._id !== book._id" (click)="editBook(book)">Edit</button>
+      <button *ngIf="selectedBook?._id !== book._id" (click)="deleteBook(book._id)">Delete</button>
+
+      
+      <button *ngIf="selectedBook?._id === book._id" (click)="updateBook()">Save</button>
+      <button *ngIf="selectedBook?._id === book._id" (click)="cancelEdit()">Cancel</button>
+    </td>
+  </tr>
+</table>
+
+
+<p *ngIf="books.length === 0">No books found.</p>

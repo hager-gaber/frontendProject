@@ -1,0 +1,69 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #fdfcf7, #f5e6ca);
+  color: #2c3e50;
+  min-height: 100%;
+}
+
+h1, h2, h3 {
+  margin-bottom: 20px;
+  color: #2c3e50;
+  text-align: center;
+}
+
+.container, .profile-container, .home-container, .auth-container, .books-container, .contact {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+button, .btn {
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 15px;
+  font-weight: bold;
+  margin: 8px;
+  background: #3498db;
+  color: #fff;
+  box-shadow: 0px 3px 6px rgba(0,0,0,0.2);
+}
+button:hover, .btn:hover {
+  background: #2980b9;
+  transform: translateY(-3px);
+}
+
+.edit-btn { background: #4CAF50; }
+.save-btn { background: #2196F3; }
+.cancel-btn { background: #f44336; }
+.profile { background: #3b82f6; }
+.books   { background: #10b981; }
+.contact-btn { background: #ef4444; }
+.admin   { background: #8b5cf6; }
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.error {
+  color: red;
+  font-size: 13px;
+  margin-top: 5px;
+}
+.success {
+  color: green;
+  font-size: 14px;
+  margin-bottom: 10px;
+}

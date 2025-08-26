@@ -1,0 +1,48 @@
+<div class="auth-container">
+  
+  <div class="tabs">
+    <button (click)="activeTab = 'login'" [class.active]="activeTab === 'login'">Login</button>
+    <button (click)="activeTab = 'signup'" [class.active]="activeTab === 'signup'">Signup</button>
+  </div>
+
+  
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+
+  
+  <form *ngIf="activeTab === 'login'" [formGroup]="loginForm" (ngSubmit)="onLogin()">
+    <label>Email:</label>
+    <input type="email" formControlName="email" placeholder="Enter email" />
+
+    <label>Password:</label>
+    <input type="password" formControlName="password" placeholder="Enter password" />
+
+    <button type="submit" [disabled]="loginForm.invalid">Login</button>
+  </form>
+
+ 
+  <form *ngIf="activeTab === 'signup'" [formGroup]="signupForm" (ngSubmit)="onSignup()">
+    <label>Name:</label>
+    <input type="text" formControlName="name" placeholder="Enter name" />
+
+    <label>Email:</label>
+    <input type="email" formControlName="email" placeholder="Enter email" />
+
+    <label>Password:</label>
+    <input type="password" formControlName="password" placeholder="Enter password" />
+
+    <label>Confirm Password:</label>
+    <input type="password" formControlName="confirmPassword" placeholder="Confirm password" />
+    <div *ngIf="signupForm.get('confirmPassword')?.errors?.['mismatch'] && signupForm.get('confirmPassword')?.touched" class="error">
+      Passwords do not match
+    </div>
+
+    <label>Role:</label>
+    <select formControlName="role">
+      <option value="user">User</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <button type="submit" [disabled]="signupForm.invalid">Signup</button>
+  </form>
+</div>

@@ -1,0 +1,29 @@
+<div *ngIf="loading" class="loading">Loading profile...</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<div *ngIf="user && !loading" class="profile-container">
+  <h1>👤 My Profile</h1>
+
+  <div class="profile-card" *ngIf="!editMode">
+    <p><strong>Name:</strong> {{ user.name }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Role:</strong> {{ user.role }}</p>
+
+    <button class="edit-btn" (click)="toggleEdit()">✏️ Edit Profile</button>
+  </div>
+
+  <div class="profile-card" *ngIf="editMode">
+    <label>
+      Name:
+      <input [(ngModel)]="user.name" />
+    </label>
+    <br />
+    <label>
+      Email:
+      <input [(ngModel)]="user.email" />
+    </label>
+    <br />
+    <button class="save-btn" (click)="updateProfile()">💾 Save</button>
+    <button class="cancel-btn" (click)="toggleEdit()">❌ Cancel</button>
+  </div>
+</div>

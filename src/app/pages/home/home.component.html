@@ -1,0 +1,12 @@
+<div class="home-container">
+  <h1>📚 Welcome to BookStore</h1>
+
+  <div class="buttons">
+    <button class="btn profile" (click)="goTo('/profile')">👤 My Profile</button>
+    <button class="btn books" (click)="goTo('/books')">📖 Books</button>
+    <button class="btn contact" (click)="goTo('/contact')">☎️ Contact</button>
+    <button *ngIf="isAdmin" class="btn admin" (click)="goTo('/admin')">
+      🛠️ Admin Panel
+    </button>
+  </div>
+</div>
