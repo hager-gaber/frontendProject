@@ -18,6 +18,7 @@ export class AuthComponent {
   signupForm: FormGroup;
   errorMessage: string = '';
   successMessage: string = '';
+  selectedFile: File | null = null;
 
   constructor(
     private fb: FormBuilder,
@@ -34,7 +35,8 @@ export class AuthComponent {
       email: ['', [Validators.required, Validators.email]],
       password: ['', Validators.required],
       confirmPassword: ['', Validators.required],
-      role: ['user', Validators.required]
+      role: ['user', Validators.required],
+      photo: [null]
     }, { validators: this.passwordMatchValidator });   
   }
 
@@ -47,6 +49,10 @@ export class AuthComponent {
       control.get('confirmPassword')?.setErrors(null);
     }
     return null;
+  }
+
+  onFileSelected(event: any) {
+    this.selectedFile = event.target.files[0];
   }
 
   onLogin() {
@@ -66,7 +72,18 @@ export class AuthComponent {
   }
 
   onSignup() {
-    this.http.post('http://localhost:3000/api/users/signup', this.signupForm.value)
+    const formData = new FormData();
+    formData.append('name', this.signupForm.get('name')?.value);
+    formData.append('email', this.signupForm.get('email')?.value);
+    formData.append('password', this.signupForm.get('password')?.value);
+    formData.append('confirmPassword', this.signupForm.get('confirmPassword')?.value);
+    formData.append('role', this.signupForm.get('role')?.value);
+
+    if (this.selectedFile) {
+      formData.append('photo', this.selectedFile);
+    }
+
+    this.http.post('http://localhost:3000/api/users/signup', formData )
       .subscribe({
         next: (res: any) => {
           this.errorMessage = '';

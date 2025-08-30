@@ -5,6 +5,7 @@
   <h1>👤 My Profile</h1>
 
   <div class="profile-card" *ngIf="!editMode">
+    <img *ngIf="user.photo" [src]="user.photo" alt="Profile Photo" class="profile-img"/>
     <p><strong>Name:</strong> {{ user.name }}</p>
     <p><strong>Email:</strong> {{ user.email }}</p>
     <p><strong>Role:</strong> {{ user.role }}</p>
